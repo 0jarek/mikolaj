@@ -52,10 +52,11 @@ function tik() {
   if (lot) {
     $('#zt').textContent = i === 5 ? 'Mikołaj jest w Warszawie!' : 'Sanie lecą dalej!';
     $('#zp').textContent = 'Ostatni meldunek z zaprzęgu:';
-    $('#czas').innerHTML = `<div><b>${stacje[i][0]}</b></div>`;
+    $('#czas').innerHTML = $('#czas-faq').innerHTML = `<div><b>${stacje[i][0]}</b></div>`;
+    $('#faq-t').textContent = 'Już nic! Sanie są w drodze, a ostatni meldunek przyszedł stąd:';
     return;
   }
-  $('#czas').innerHTML = cyfry(ms);
+  $('#czas').innerHTML = $('#czas-faq').innerHTML = cyfry(ms);
 }
 tik(); setInterval(tik, 1000);
 
