@@ -3,7 +3,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:#fff;color:var(--ciemny);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(34px,4.6vw,60px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px}
+h1{font-size:clamp(34px,4.1vw,52px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px}
 p{margin:0 0 1em}.lead{font-size:1.15em;max-width:58ch}
 svg{display:block;max-width:100%}
 a{color:inherit}:focus-visible{outline:4px solid var(--zloty);outline-offset:3px}

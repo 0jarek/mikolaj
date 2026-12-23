@@ -1,4 +1,4 @@
-# 🎅 Centrum Sytuacji Kryzysowych Świętego Mikołaja
+# 🎅 Centrum Zarządzania Kryzysowego Świętego Mikołaja
 
 Świąteczna strona dla dzieci: dyżurka, do której można zadzwonić, gdy zaginie list, renifer utknie na dachu albo pies zje pierniki.
 
