@@ -37,6 +37,10 @@ Po kliknięciu dziecko czyta: „Mikołaj zadzwoni do Ciebie za chwilę!”.
 
 **Strona nikogo o tym nie powiadamia.** Umów się wcześniej z osobą, która gra Mikołaja, i daj jej znać, kiedy ma zadzwonić.
 
+### Muzyka
+
+Przycisk z dzwonkiem na górze strony gra „Jingle Bells”. Muzyka nie włącza się sama i milknie, gdy dziecko dzwoni do Mikołaja. Gdy Mikołaj śpi, przycisku nie ma.
+
 ### Kiedy strona działa
 
 - **Od 1 do 24 grudnia:** dyżurka jest czynna.
@@ -77,6 +81,7 @@ Zwykły HTML, CSS i JavaScript, bez bibliotek i bez budowania. Wszystkie ilustra
 | `style.css` | Wygląd |
 | `czas.js` | Sezon, daty i tryby `debug` |
 | `script.js` | Kod z linku, zegary, zgłoszenia, generator linku |
+| `muzyka.js` | „Jingle Bells” zapisane nutami i odtwarzane w przeglądarce |
 
 Uruchomienie u siebie:
 
