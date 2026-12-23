@@ -1,0 +1,55 @@
+:root{--zielony:#0f4a3c;--czerwony:#c81e2c;--ciemny:#17302a;--zloty:#f2b632;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ciemny);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,60px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px}
+p{margin:0 0 1em}.lead{font-size:1.15em;max-width:58ch}
+svg{display:block;max-width:100%}
+a{color:inherit}:focus-visible{outline:4px solid var(--zloty);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px,calc((100vw - 1240px)/2))}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;padding:8px max(5vw,18px,calc((100vw - 1240px)/2));box-shadow:0 2px 0 #dfe8e4}
+.logo{display:flex;align-items:center;gap:10px;font:24px "Lilita One",sans-serif;color:var(--czerwony);text-decoration:none}.logo svg{width:40px;height:44px}
+nav{display:flex;gap:22px}nav a{font-weight:800;text-decoration:none;padding:9px 0}nav a:hover{color:var(--czerwony);text-decoration:underline}
+
+.hero{background:var(--zielony);color:#fff;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:end;padding:36px max(5vw,18px,calc((100vw - 1240px)/2)) 0;overflow:hidden}
+.intro{align-self:center;padding-bottom:110px;position:relative;z-index:1}
+.scene{width:100%;overflow:visible}
+.numer{display:block;font:clamp(40px,5.4vw,70px)/1.1 "Lilita One",sans-serif;color:#fff;text-decoration:none;white-space:nowrap;margin:0 0 14px}
+.podpis{font-weight:800;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 30px;border:0;border-radius:16px;background:var(--czerwony);color:#fff;font:800 20px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #7f0f1a}
+.btn:hover{background:#dc2a38}.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #7f0f1a}
+.btn svg{width:26px;height:26px}
+.zam{background:#fff;color:var(--ciemny);border-radius:18px;padding:18px 22px;max-width:460px}.zam b{display:block;font:26px/1.15 "Lilita One",sans-serif;color:var(--czerwony);margin-bottom:4px}
+
+.zegar{background:var(--zloty);display:flex;justify-content:space-between;align-items:center;gap:30px;padding-block:34px}.zegar p{margin:0;max-width:46ch}
+.czas{display:flex;gap:22px}.czas div{text-align:center;font-weight:800}.czas b{display:block;font:clamp(42px,5vw,68px)/1 "Lilita One",sans-serif;font-variant-numeric:tabular-nums}
+
+.sprawy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-top:30px}
+.sprawy svg{width:100%;border-radius:18px;margin-bottom:14px}.sprawy p{margin:0}
+.czerwony{background:var(--czerwony);color:#fff;padding-bottom:0}
+.ludzie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+figure{margin:0;display:flex;flex-direction:column-reverse;justify-content:space-between;gap:20px}figure svg{width:100%;background:#f7d9a8;border-radius:200px 200px 0 0;padding:28px 14px 0}
+
+.noc{background:linear-gradient(#14275a,#2f6590 520px);color:#fff}.noc>.band{padding-bottom:0}
+.lot{width:100%;height:clamp(230px,28vw,400px)}
+.snieznie{background:#f4fafd;color:var(--ciemny)}
+.stacje{list-style:none;margin:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;padding-block:20px 40px}
+.stacje li{border-top:6px solid #a9cfe2;padding-top:12px;font-weight:700}.stacje b{display:block;font:26px "Lilita One",sans-serif}.stacje small{display:block;font-size:14px;font-weight:400}.stacje .byl{border-color:var(--zielony)}.stacje .teraz{border-color:var(--czerwony);color:var(--czerwony)}
+.renifery{padding-top:0}.renifery ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;text-align:center;font-weight:800;font-size:15px}.renifery svg{width:100%}
+
+.odprawa{display:grid;grid-template-columns:1fr 1.2fr;gap:20px 60px;align-items:start}
+.miarka{height:20px;border-radius:10px;background:#dfe8e4;overflow:hidden}.miarka i{display:block;height:100%;width:0;background:var(--czerwony);transition:width .4s}#wynik{font-weight:800;margin:10px 0}
+.choinka{width:min(100%,290px);margin:auto}
+#lista label{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:2px solid #dfe8e4;cursor:pointer;font-weight:700}#lista input{width:28px;height:28px;flex:none;accent-color:var(--zielony)}#lista :checked+span{text-decoration:line-through;opacity:.65}
+.pytania{background:#fbe9c9}summary{font-weight:800;font-size:20px;padding:16px 0;cursor:pointer}details{border-bottom:2px solid #e2c88f}details p{max-width:65ch}
+.final{background:var(--zielony);color:#fff;display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:0}.final>div{padding-bottom:70px}.final>svg{width:300px;flex:none}
+footer.band{background:var(--ciemny);color:#fff;padding-block:26px}footer p{margin:0}
+.dol{display:none}
+
+.snieg circle{animation:pada 9s linear infinite}@keyframes pada{from{transform:translateY(-60px)}to{transform:translateY(500px)}}
+.sanie{animation:leci 7s ease-in-out infinite alternate}@keyframes leci{from{transform:translate(-90px,14px)}to{transform:translate(70px,-10px)}}
+@media(max-width:960px){.sprawy,.ludzie{grid-template-columns:1fr 1fr}.stacje{grid-template-columns:repeat(3,1fr)}.renifery ul{grid-template-columns:repeat(3,1fr)}nav{display:none}}
+@media(max-width:760px){.hero,.odprawa{grid-template-columns:1fr}.hero{padding-top:28px;gap:26px}.intro{padding:0}.zegar{flex-direction:column;align-items:flex-start}.kontakt .btn{width:100%}.sprawy,.ludzie{gap:26px 16px}.final{flex-direction:column;align-items:center}.final>div{padding:0;width:100%}.final>svg{width:220px}h3{font-size:19px}
+.dol.jest{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 14px #0003}.dol .btn{width:100%;min-height:52px}body:has(.dol.jest) footer{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

@@ -1,0 +1,6 @@
+# Centrum Sytuacji Kryzysowych Świętego Mikołaja
+
+https://0jarek.github.io/mikolaj_help/
+
+- `?kod=123456789`: strona pokazuje numer telefonu (9 cyfr)
+- `?kod=brak` lub `?kod=rozmowa`: przycisk „Zamów rozmowę”
