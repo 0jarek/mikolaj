@@ -73,3 +73,4 @@ fieldset{border:0;padding:0;margin:0 0 18px;max-width:70ch}legend{font-weight:80
 .blask{transform-box:fill-box;transform-origin:center;animation:blask 1.600s ease-in-out infinite}.nochal{animation:nochal 1.600s ease-in-out infinite}
 @keyframes blask{0%,100%{opacity:0;transform:scale(.4)}45%,60%{opacity:1;transform:scale(1)}}
 @keyframes nochal{0%,100%{fill:#8f1a1a}45%,60%{fill:#ff2a22}}
+.dotyk{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.mruga{--oko:0;--mrug:1}.podglada{--sen:0}

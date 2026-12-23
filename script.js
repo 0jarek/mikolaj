@@ -130,3 +130,16 @@ if (!numer && !['rozmowa', 'brak'].includes(kod.toLowerCase())) {
   };
   odswiez();
 }
+
+/* MRUGANIE: dotknięta postać puszcza oko, a śpiący Mikołaj na chwilę otwiera jedno */
+const mrugnij = (el, klasa, ms) => {
+  let t;
+  el.classList.add('dotyk');
+  el.addEventListener('click', () => {
+    clearTimeout(t);
+    el.classList.add(klasa);
+    t = setTimeout(() => el.classList.remove(klasa), ms);
+  });
+};
+$$('.logo svg, .ludzie svg, .final > svg, .scene > use[href="#santa"]').forEach(el => mrugnij(el, 'mruga', 450));
+mrugnij($('.okno'), 'podglada', 1100);
