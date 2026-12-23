@@ -59,3 +59,11 @@ footer.band{background:var(--ciemny);color:#fff;padding-block:26px}footer p{marg
 fieldset{border:0;padding:0;margin:0 0 18px;max-width:70ch}legend{font-weight:800;padding:0;margin-bottom:6px}fieldset label{display:flex;gap:14px;padding:10px 0;cursor:pointer}fieldset input{width:24px;height:24px;flex:none;margin:2px 0;accent-color:var(--zloty)}fieldset b{display:block}
 #pole{margin-bottom:16px}#pole label{display:block;font-weight:800;margin-bottom:6px}#nr{width:100%;max-width:340px;min-height:54px;padding:8px 16px;border:0;border-radius:12px;background:#fff;color:var(--ciemny);font:800 22px Nunito,sans-serif}
 #link{font-weight:800;color:var(--zloty);overflow-wrap:anywhere}.akcje{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}.akcje .btn{min-height:52px;font-size:18px}.jasny,.jasny:hover{background:#fff;color:var(--ciemny);box-shadow:0 6px 0 #a9b8b2}
+
+.spanie,.spi .dzien,.spi nav{display:none}.spi .spanie{display:block}
+.domek{background:linear-gradient(#14275a,#2f6590);color:#fff;text-align:center}.domek .band{padding-block:44px 0}.domek .lead{margin:0 auto}
+.domek svg{width:100%;height:clamp(320px,50vw,640px)}
+.dwa>div{flex:1}.dwa .czas{margin-bottom:10px;flex-wrap:wrap}
+.dwa .czas b{font-size:clamp(36px,4.2vw,58px)}
+.zzz text{animation:zzz 4s ease-in-out infinite}.zzz text:nth-child(2){animation-delay:.6s}.zzz text:nth-child(3){animation-delay:1.200s}@keyframes zzz{0%,100%{opacity:.35}50%{opacity:1}}
+.koldra{animation:oddech 4s ease-in-out infinite}@keyframes oddech{50%{transform:translateY(-5px)}}
