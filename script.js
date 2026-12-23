@@ -92,7 +92,15 @@ $('#lista').onchange = licz; licz();
 
 /* ŚNIEG I GWIAZDY */
 $('.snieg').innerHTML = Array.from({ length: 28 }, (_, i) => `<circle cx="${105 + i * 97 % 430}" cy="${i * 61 % 460}" r="${2 + i % 4}" style="animation-delay:-${i * 1.7 % 9}s"/>`).join('');
-$('.gwiazdy').innerHTML = Array.from({ length: 50 }, (_, i) => `<circle cx="${i * 241 % 1200}" cy="${i * 67 % 200}" r="${1 + i % 3 * .7}"/>`).join('');
+let ziarno = 11;
+const los = () => (ziarno = ziarno * 16807 % 2147483647) / 2147483647; // zawsze to samo niebo
+$('.gwiazdy').innerHTML = Array.from({ length: 48 }, (_, i) => {
+  const x = (i % 12 + .1 + los() * .8) * 100, y = -12 + (Math.floor(i / 12) + los() * .9) * 48, r = los();
+  if (Math.hypot(x - 990, y - 74) < 66) return ''; // tu jest księżyc
+  if ((i * 5 + Math.floor(i / 12)) % 4) return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.8 + r * .9).toFixed(1)}" opacity="${(.45 + r * .4).toFixed(2)}"/>`;
+  const d = 6 + r * 6, k = d * .16;
+  return `<path class="gwiazda" style="animation-delay:-${(r * 5).toFixed(1)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" d="M0 ${-d}Q${k} ${-k} ${d} 0 ${k} ${k} 0 ${d} ${-k} ${k} ${-d} 0 ${-k} ${-k} 0 ${-d}z"/>`;
+}).join('');
 
 /* DLA RODZICÓW: tylko gdy w adresie nie ma numeru, "rozmowa" ani "brak" */
 if (!numer && !['rozmowa', 'brak'].includes(kod.toLowerCase())) {
