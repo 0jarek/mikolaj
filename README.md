@@ -39,7 +39,7 @@ Po kliknięciu dziecko czyta: „Mikołaj zadzwoni do Ciebie za chwilę!”.
 
 ### Muzyka
 
-Przycisk z dzwonkiem na górze strony gra „Jingle Bells”. Muzyka nie włącza się sama i milknie, gdy dziecko dzwoni do Mikołaja. Gdy Mikołaj śpi, przycisku nie ma.
+Przycisk z dzwonkiem na górze strony gra „Jingle Bells” w nowoczesnej aranżacji: gitary, bas, perkusja i dzwoneczki. Muzyka nie włącza się sama i milknie, gdy dziecko dzwoni do Mikołaja. Gdy Mikołaj śpi, przycisku nie ma.
 
 ### Kiedy strona działa
 
