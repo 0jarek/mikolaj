@@ -7,7 +7,9 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const kod = (new URLSearchParams(location.search).get('kod') || '').replace(/[\s-]/g, '');
 const numer = /^[0-9]{9}$/.test(kod) ? kod : null;
 const ikona = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.200.4 2.400.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.200.2 2.400.6 3.600.1.3 0 .7-.2 1z"/></svg>';
-if (numer) {
+if (!Sezon.aktywny) {
+  // poza sezonem nie ma kontaktu, Mikołaj śpi
+} else if (numer) {
   const ladny = numer.replace(/(...)(?=.)/g, '$1 '), tel = 'tel:+48' + numer;
   $$('.kontakt').forEach(k => k.innerHTML = `<p class="podpis">Dzwoń w pilnych sprawach</p><a class="numer" href="${tel}">${ladny}</a><a class="btn" href="${tel}">${ikona}Zadzwoń do Mikołaja</a>`);
   $('#dol').innerHTML = `<a class="btn" href="${tel}">${ikona}${ladny}</a>`;
@@ -23,16 +25,27 @@ if (numer) {
 
 /* ZEGAR I TRASA: wszędzie 24 grudnia o 18:00 czasu lokalnego; Kiribati (UTC+14) = 04:00 UTC, Warszawa = 17:00 UTC */
 const H = 36e5, stacje = [['Kiribati', 0], ['Auckland', 1], ['Sydney', 3], ['Tokio', 5], ['Delhi', 8.5], ['Warszawa', 13], ['Londyn', 14], ['Nowy Jork', 19], ['Honolulu', 24]];
-const teraz = Date.now();
+const teraz = Sezon.teraz();
 let rok = new Date(teraz).getUTCFullYear();
 if (teraz > Date.UTC(rok, 11, 24, 4) + 25 * H) rok++;
 const start = Date.UTC(rok, 11, 24, 4);
 const pl = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit' });
 const dz = new Intl.DateTimeFormat('pl-PL', { timeZone: 'Europe/Warsaw', day: 'numeric', month: 'long' });
 $('#stacje').innerHTML = stacje.map(([n, h]) => `<li><b>${pl.format(start + h * H)}</b>${n}<small>${dz.format(start + h * H)}</small></li>`).join('');
-const odm = (n, a, b, c) => n === 1 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c;
+function cyfry(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400);
+  const cz = [[Math.floor(s / 3600) % 24, 'godz.'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'sek.']];
+  if (d) cz.unshift([d, d === 1 ? 'dzień' : 'dni']);
+  return cz.map(([v, o]) => `<div><b>${String(v).padStart(2, '0')}</b>${o}</div>`).join('');
+}
 function tik() {
-  const ms = start + 13 * H - Date.now(), odStartu = Date.now() - start, lot = ms <= 0;
+  if (Sezon.zmiana() && !Sezon.debug) return location.reload();
+  if (!Sezon.aktywny) {
+    $('#czas-powrot').innerHTML = cyfry(Sezon.powrot() - Sezon.teraz());
+    $('#czas-wylot').innerHTML = cyfry(Sezon.wylot() - Sezon.teraz());
+    return;
+  }
+  const ms = start + 13 * H - Sezon.teraz(), odStartu = Sezon.teraz() - start, lot = ms <= 0;
   let i = -1;
   stacje.forEach(([, h], k) => { if (odStartu >= h * H) i = k; });
   $$('#stacje li').forEach((li, k) => li.className = k < i ? 'byl' : k === i ? 'teraz' : '');
@@ -42,10 +55,7 @@ function tik() {
     $('#czas').innerHTML = `<div><b>${stacje[i][0]}</b></div>`;
     return;
   }
-  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), g = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
-  const cz = [[g, 'godz.'], [m, 'min'], [s % 60, 'sek.']];
-  if (d) cz.unshift([d, odm(d, 'dzień', 'dni', 'dni')]);
-  $('#czas').innerHTML = cz.map(([v, o]) => `<div><b>${String(v).padStart(2, '0')}</b>${o}</div>`).join('');
+  $('#czas').innerHTML = cyfry(ms);
 }
 tik(); setInterval(tik, 1000);
 
