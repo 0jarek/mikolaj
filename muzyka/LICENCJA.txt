@@ -1,0 +1,4 @@
+jingle-bells.mp3: melodia J. Pierpont, 1857, domena publiczna. Nagranie przygotowane na potrzeby tej strony.
+Dźwięki fortepianu, kontrabasu i dzwonków: FluidR3 GM z projektu midi-js-soundfonts,
+https://github.com/gleitz/midi-js-soundfonts
+Licencja: Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/

@@ -81,10 +81,10 @@ Zwykły HTML, CSS i JavaScript, bez bibliotek i bez budowania. Wszystkie ilustra
 | `style.css` | Wygląd |
 | `czas.js` | Sezon, daty i tryby `debug` |
 | `script.js` | Kod z linku, zegary, zgłoszenia, generator linku |
-| `muzyka.js` | „Jingle Bells” zapisane nutami i odtwarzane w przeglądarce |
-| `dzwieki/` | Nagrania fortepianu, kontrabasu i dzwonków |
+| `muzyka.js` | Przycisk z muzyką |
+| `muzyka/jingle-bells.mp3` | Nagranie „Jingle Bells” odtwarzane w pętli |
 
-Dźwięki pochodzą z biblioteki FluidR3 GM (licencja CC BY 3.0) z projektu [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
+Dźwięki instrumentów w nagraniu pochodzą z biblioteki FluidR3 GM (licencja CC BY 3.0) z projektu [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
 
 Uruchomienie u siebie:
 
