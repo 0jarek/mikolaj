@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edytor muzyki Mikołaja</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<style>
+body{background:#f4fafd;padding-bottom:90px}
+.ram{max-width:1180px;margin:auto;padding:26px 18px}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:26px;margin-top:34px}
+select,input[type=number],textarea{font:700 16px Nunito,sans-serif;color:var(--ciemny);background:#fff;border:2px solid #a9bfb7;border-radius:10px;min-height:44px;padding:6px 10px;width:100%}
+input[type=range]{width:100%;height:32px;accent-color:var(--czerwony)}
+.gotowce{display:flex;flex-wrap:wrap;gap:10px}
+.maly{font:800 16px Nunito,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--zielony);color:#fff;cursor:pointer}.maly[aria-pressed=true]{background:var(--czerwony)}.jasny2{background:#dfe8e4;color:var(--ciemny)}
+.pola{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pola label,.ogolne label{font-weight:800;font-size:15px}.pola label.gra{background:#fbe9c9;border-radius:10px;box-shadow:0 0 0 6px #fbe9c9}
+.ogolne{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;background:#fff;border-radius:16px;padding:18px}
+.partia{background:#fff;border-radius:16px;padding:18px;margin-top:16px}.partia.cicho .pola{opacity:.4}
+.glowa{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:14px}.glowa h3{margin:0;font-size:24px;min-width:210px}.glowa label{display:flex;align-items:center;gap:8px;font-weight:700}.glowa select{width:auto}.glowa input[type=range]{width:130px}.glowa input[type=checkbox]{width:24px;height:24px;accent-color:var(--zielony)}
+.pasek{position:fixed;inset:auto 0 0;background:var(--ciemny);color:#fff;z-index:5}.pasek>div{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}.pasek .maly{background:var(--czerwony);min-width:130px}#stan{font-weight:700}
+textarea{width:100%;height:330px;font:15px/1.45 ui-monospace,monospace;resize:vertical}
+.rzad{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+@media(max-width:800px){.pola,.ogolne{grid-template-columns:1fr 1fr}.glowa h3{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="./">Dyżurka Mikołaja</a></header>
+<main class="ram">
+  <h1>Edytor muzyki „Jingle Bells”</h1>
+  <p>Wybierz instrument dla każdej partii i części utworu. Zmiany słychać od razu, od następnego taktu. Gdy muzyka nie gra, po zmianie usłyszysz krótką próbkę. Na końcu skopiuj wynik z dołu strony i wklej go w rozmowie.</p>
+
+  <h2>Zacznij od gotowca</h2>
+  <div class="gotowce" id="gotowce"></div>
+
+  <h2>Całość</h2>
+  <div class="ogolne">
+    <label for="tempo">Tempo: <span id="v-tempo"></span><input type="range" id="tempo" min="110" max="240" step="2"></label>
+    <label for="swing">Swing: <span id="v-swing"></span><input type="range" id="swing" min="0" max="100" step="5"></label>
+    <label for="poglos">Pogłos: <span id="v-poglos"></span><input type="range" id="poglos" min="0" max="100" step="5"></label>
+    <label for="tonacja">Wyżej lub niżej: <span id="v-tonacja"></span><input type="range" id="tonacja" min="-7" max="7" step="1"></label>
+  </div>
+
+  <h2>Co odtwarzać</h2>
+  <div class="gotowce" id="petla"></div>
+
+  <h2>Instrumenty</h2>
+  <div id="partie"></div>
+
+  <h2>Twój wybór</h2>
+  <p>To pole samo się aktualizuje. Skopiuj je w całości. Możesz też wkleić tu wcześniejszy wynik i go wczytać.</p>
+  <label class="ukryty" for="wynik-tekst">Wynik</label><textarea id="wynik-tekst" spellcheck="false"></textarea>
+  <div class="rzad"><button class="btn" id="kopia" type="button">Kopiuj wybór</button><button class="maly jasny2" id="wczytaj" type="button">Wczytaj z pola</button><span id="info" role="status"></span></div>
+
+  <p style="margin-top:34px;font-size:15px">Dźwięki instrumentów: FluidR3 GM, licencja <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, z projektu <a href="https://github.com/gleitz/midi-js-soundfonts">midi-js-soundfonts</a>. Strona niczego nie zapisuje, po odświeżeniu ustawienia wracają do początku.</p>
+</main>
+<div class="pasek"><div><button class="maly" id="play" type="button">Graj</button><span id="stan" role="status">Naciśnij „Graj”</span></div></div>
+<script src="silnik.js?v=1"></script>
+<script src="demomidi.js?v=1"></script>
+</body>
+</html>
