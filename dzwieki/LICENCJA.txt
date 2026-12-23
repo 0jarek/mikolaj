@@ -1,0 +1,5 @@
+Nagrania instrumentów pochodzą z biblioteki FluidR3 GM w wersji MP3
+z projektu midi-js-soundfonts: https://github.com/gleitz/midi-js-soundfonts
+Licencja: Creative Commons Attribution 3.0, https://creativecommons.org/licenses/by/3.0/
+fortepian = acoustic_grand_piano, kontrabas = acoustic_bass, dzwonki = glockenspiel
+Zmienione zostały tylko nazwy folderów.

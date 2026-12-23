@@ -39,7 +39,7 @@ Po kliknięciu dziecko czyta: „Mikołaj zadzwoni do Ciebie za chwilę!”.
 
 ### Muzyka
 
-Przycisk z dzwonkiem na górze strony gra „Jingle Bells”. Muzyka nie włącza się sama i milknie, gdy dziecko dzwoni do Mikołaja. Gdy Mikołaj śpi, przycisku nie ma.
+Przycisk z dzwonkiem na górze strony gra tradycyjne „Jingle Bells” na fortepianie, kontrabasie i dzwonkach. Muzyka nie włącza się sama i milknie, gdy dziecko dzwoni do Mikołaja. Gdy Mikołaj śpi, przycisku nie ma.
 
 ### Kiedy strona działa
 
@@ -82,9 +82,9 @@ Zwykły HTML, CSS i JavaScript, bez bibliotek i bez budowania. Wszystkie ilustra
 | `czas.js` | Sezon, daty i tryby `debug` |
 | `script.js` | Kod z linku, zegary, zgłoszenia, generator linku |
 | `muzyka.js` | „Jingle Bells” zapisane nutami i odtwarzane w przeglądarce |
-| `demomidi.html`, `demomidi.js`, `silnik.js` | Edytor muzyki: https://mikolaj.0n0.pl/demomidi |
+| `dzwieki/` | Nagrania fortepianu, kontrabasu i dzwonków |
 
-Edytor pozwala wybrać instrumenty dla każdej części „Jingle Bells” i skopiować ustawienia. Korzysta z nagranych instrumentów FluidR3 GM (licencja CC BY 3.0) z projektu [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
+Dźwięki pochodzą z biblioteki FluidR3 GM (licencja CC BY 3.0) z projektu [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
 
 Uruchomienie u siebie:
 
