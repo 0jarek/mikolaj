@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 22Q8 4 20 5q8 1 8 12-4-5-6-4l2 9z' fill='%23d3222f'/><rect x='2' y='20' width='24' height='7' rx='3.5' fill='%23fff' stroke='%23bbb'/><circle cx='28' cy='18' r='3.5' fill='%23fff' stroke='%23bbb'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -184,8 +184,19 @@
 <svg viewBox="0 0 260 270" aria-hidden="true"><use href="#santa" width="260" height="290"/></svg></section>
 </main>
 
-<footer class="band"><p>W razie zagrożenia życia lub zdrowia dzwoń najpierw na <a href="tel:112">112</a>.</p></footer>
+<footer class="band"><p>W razie zagrożenia życia lub zdrowia dzwoń najpierw na <a href="tel:112">112</a>.</p>
+<details id="rodzice" hidden><summary>Informacje dla rodziców</summary>
+  <p>Przygotuj link dla dziecka. Ta sekcja nie pojawi się na stronie otwartej z gotowego linku.</p>
+  <fieldset><legend>Co ma zobaczyć dziecko?</legend>
+    <label><input type="radio" name="tryb" id="t-numer" value="numer" checked><span><b>Numer telefonu</b> Dziecko samo dzwoni do Mikołaja, czyli pod podany przez Ciebie numer.</span></label>
+    <label><input type="radio" name="tryb" id="t-rozmowa" value="rozmowa"><span><b>Zamów rozmowę</b> Dziecko klika przycisk i czyta, że Mikołaj zaraz zadzwoni. Strona nikogo nie powiadamia, więc telefon od Mikołaja organizujesz Ty.</span></label>
+  </fieldset>
+  <div id="pole"><label for="nr">Numer telefonu osoby, która gra Mikołaja (9 cyfr)</label><input id="nr" type="tel" inputmode="tel" autocomplete="off" placeholder="123 456 789"></div>
+  <p id="link" aria-live="polite"></p>
+  <div class="akcje" id="akcje" hidden><button class="btn" type="button" id="kopiuj">Kopiuj link</button><a class="btn jasny" id="otworz" target="_blank" rel="noopener">Zobacz stronę</a></div>
+  <p class="dane"><b>Strona nie zapamiętuje żadnych danych.</b> Wpisany numer trafia tylko do linku, więc zobaczy go każdy, komu ten link wyślesz.</p>
+</details></footer>
 <div class="dol" id="dol"></div>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

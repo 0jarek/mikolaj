@@ -69,19 +69,46 @@ $('#ren').innerHTML = ['Kometek', 'Amorek', 'Tancerz', 'Pyszałek', 'Błyskawicz
 /* ODPRAWA */
 const zadania = ['Pokój posprzątany, przejście dla Mikołaja wolne', 'Skarpety powieszone', 'Mleko i piernik na stole', 'Marchewka dla reniferów', 'Jedno dobre słowo dla każdego w domu', 'Dodatkowy talerz dla niespodziewanego gościa', 'Budzik ustawiony, światło zgaszone'];
 const pkt = [[100, 78], [82, 112], [120, 118], [68, 152], [104, 150], [136, 170], [78, 192]];
-let ok = [];
-try { ok = JSON.parse(localStorage.getItem('odprawa')) || []; } catch {}
-$('#lista').innerHTML = zadania.map((z, i) => `<label><input type="checkbox" id="z${i}" ${ok[i] ? 'checked' : ''}><span>${z}</span></label>`).join('');
+try { localStorage.removeItem('odprawa'); } catch {}
+$('#lista').innerHTML = zadania.map((z, i) => `<label><input type="checkbox" id="z${i}" autocomplete="off"><span>${z}</span></label>`).join('');
 function licz() {
   const v = [...$$('#lista input')].map(x => x.checked), n = v.filter(Boolean).length;
   $('#pasek').style.width = n / v.length * 100 + '%';
   $('#wynik').textContent = n === v.length ? 'Dom gotowy. Mikołaj może lądować!' : `Gotowe: ${n} z ${v.length}`;
   $('#bombki').innerHTML = pkt.map(([x, y], i) => v[i] ? `<circle cx="${x}" cy="${y}" r="9" fill="${i % 2 ? '#f2b632' : '#e02b2b'}"/>` : '').join('');
   $('#gw').setAttribute('fill', n === v.length ? '#f2b632' : '#b9c4c0');
-  try { localStorage.setItem('odprawa', JSON.stringify(v)); } catch {}
 }
 $('#lista').onchange = licz; licz();
 
 /* ŚNIEG I GWIAZDY */
 $('.snieg').innerHTML = Array.from({ length: 28 }, (_, i) => `<circle cx="${105 + i * 97 % 430}" cy="${i * 61 % 460}" r="${2 + i % 4}" style="animation-delay:-${i * 1.7 % 9}s"/>`).join('');
 $('.gwiazdy').innerHTML = Array.from({ length: 50 }, (_, i) => `<circle cx="${i * 241 % 1200}" cy="${i * 67 % 200}" r="${1 + i % 3 * .7}"/>`).join('');
+
+/* DLA RODZICÓW: tylko gdy w adresie nie ma numeru, "rozmowa" ani "brak" */
+if (!numer && !['rozmowa', 'brak'].includes(kod.toLowerCase())) {
+  $('#rodzice').hidden = false;
+  const odswiez = () => {
+    const rozmowa = $('#t-rozmowa').checked;
+    let n = $('#nr').value.replace(/[^0-9]/g, '');
+    if (n.length === 11 && n.startsWith('48')) n = n.slice(2);
+    if (n.length === 13 && n.startsWith('0048')) n = n.slice(4);
+    const dobry = rozmowa || n.length === 9;
+    const url = location.origin + location.pathname + '?kod=' + (rozmowa ? 'rozmowa' : n);
+    $('#pole').hidden = rozmowa;
+    $('#akcje').hidden = !dobry;
+    $('#link').textContent = dobry ? url : n ? `Numer musi mieć 9 cyfr, teraz ma ${n.length}.` : 'Wpisz numer, a link pojawi się tutaj.';
+    if (dobry) $('#otworz').href = url;
+    $('#kopiuj').textContent = 'Kopiuj link';
+  };
+  $('#rodzice').addEventListener('input', odswiez);
+  $('#kopiuj').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('#link').textContent);
+      $('#kopiuj').textContent = 'Skopiowano!';
+    } catch {
+      getSelection().selectAllChildren($('#link'));
+      $('#kopiuj').textContent = 'Zaznaczono, skopiuj ręcznie';
+    }
+  };
+  odswiez();
+}

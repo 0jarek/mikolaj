@@ -53,3 +53,9 @@ footer.band{background:var(--ciemny);color:#fff;padding-block:26px}footer p{marg
 @media(max-width:760px){.hero,.odprawa{grid-template-columns:1fr}.hero{padding-top:28px;gap:26px}.intro{padding:0}.zegar{flex-direction:column;align-items:flex-start}.kontakt .btn{width:100%}.sprawy,.ludzie{gap:26px 16px}.final{flex-direction:column;align-items:center}.final>div{padding:0;width:100%}.final>svg{width:220px}h3{font-size:19px}
 .dol.jest{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px max(12px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 14px #0003}.dol .btn{width:100%;min-height:52px}body:has(.dol.jest) footer{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+#rodzice{border:0;margin-top:14px}#rodzice summary{font-size:17px;text-decoration:underline;padding:12px 0}#rodzice p{margin:0 0 16px}
+fieldset{border:0;padding:0;margin:0 0 18px;max-width:70ch}legend{font-weight:800;padding:0;margin-bottom:6px}fieldset label{display:flex;gap:14px;padding:10px 0;cursor:pointer}fieldset input{width:24px;height:24px;flex:none;margin:2px 0;accent-color:var(--zloty)}fieldset b{display:block}
+#pole{margin-bottom:16px}#pole label{display:block;font-weight:800;margin-bottom:6px}#nr{width:100%;max-width:340px;min-height:54px;padding:8px 16px;border:0;border-radius:12px;background:#fff;color:var(--ciemny);font:800 22px Nunito,sans-serif}
+#link{font-weight:800;color:var(--zloty);overflow-wrap:anywhere}.akcje{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:22px}.akcje .btn{min-height:52px;font-size:18px}.jasny,.jasny:hover{background:#fff;color:var(--ciemny);box-shadow:0 6px 0 #a9b8b2}
