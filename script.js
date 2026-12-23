@@ -74,7 +74,7 @@ const sprawy = [
 $('#sprawy').innerHTML = sprawy.map(([t, o, tlo, r]) => `<article><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${tlo}"/>${r}</svg><h3>${t}</h3><p>${o}</p></article>`).join('');
 
 $('#ren').innerHTML = ['Kometek', 'Amorek', 'Tancerz', 'Pyszałek', 'Błyskawiczny', 'Fircyk', 'Złośnik', 'Profesorek', 'Rudolf']
-  .map(n => `<li><svg viewBox="0 0 150 130" aria-hidden="true"><use href="#deer"/>${n === 'Rudolf' ? '<circle cx="143" cy="41" r="7" fill="#e02b2b"/>' : ''}</svg>${n}</li>`).join('');
+  .map(n => `<li><svg viewBox="0 0 150 130" aria-hidden="true"><use href="#deer"/>${n === 'Rudolf' ? '<circle class="blask" cx="143" cy="41" r="28" fill="url(#blask)"/><circle class="nochal" cx="143" cy="41" r="7.5" fill="#ff2a22"/>' : ''}</svg>${n}</li>`).join('');
 
 /* ODPRAWA */
 const zadania = ['Pokój posprzątany, przejście dla Mikołaja wolne', 'Skarpety powieszone', 'Mleko i piernik na stole', 'Marchewka dla reniferów', 'Jedno dobre słowo dla każdego w domu', 'Dodatkowy talerz dla niespodziewanego gościa', 'Budzik ustawiony, światło zgaszone'];
