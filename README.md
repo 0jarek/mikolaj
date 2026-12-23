@@ -82,7 +82,7 @@ Zwykły HTML, CSS i JavaScript, bez bibliotek i bez budowania. Wszystkie ilustra
 | `czas.js` | Sezon, daty i tryby `debug` |
 | `script.js` | Kod z linku, zegary, zgłoszenia, generator linku |
 | `muzyka.js` | Przycisk z muzyką |
-| `muzyka/jingle-bells.mp3` | Nagranie „Jingle Bells” odtwarzane w pętli |
+| `muzyka/jingle-bells.mp3` | Nagranie „Jingle Bells”, jeden obieg do odtwarzania w pętli bez przerwy |
 
 Dźwięki instrumentów w nagraniu pochodzą z biblioteki FluidR3 GM (licencja CC BY 3.0) z projektu [midi-js-soundfonts](https://github.com/gleitz/midi-js-soundfonts).
 
